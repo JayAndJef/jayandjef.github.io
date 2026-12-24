@@ -556,3 +556,70 @@ a.pagination-item:hover {
 .layout-reverse.sidebar-overlay #sidebar-checkbox:checked ~ .sidebar {
   box-shadow: -.25rem 0 .5rem rgba(0,0,0,.1);
 }
+
+
+/*
+ * Home page
+ *
+ * Short intro next to a photo, followed by previews of posts, papers and talks.
+ */
+
+.home-intro {
+  margin-bottom: 2.5rem;
+}
+.home-photo {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+}
+@media (min-width: 38em) {
+  .home-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .home-photo {
+    flex: none;
+    width: 8rem;
+    height: 8rem;
+  }
+}
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  font-size: .9em;
+}
+
+.home-section {
+  margin-bottom: 2.5rem;
+}
+.home-section h2 {
+  margin-bottom: 1rem;
+  padding-bottom: .25rem;
+  border-bottom: 1px solid #eee;
+}
+.home-list {
+  padding-left: 0;
+  list-style: none;
+}
+.home-list li {
+  margin-bottom: 1.25rem;
+}
+.home-list h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.home-list p {
+  margin: .25rem 0 0;
+}
+.home-meta {
+  display: block;
+  font-size: .85em;
+  color: #717171;
+}
+
+/* Planned posts, on the blog index */
+.planned-posts ul {
+  margin-bottom: 0;
+}

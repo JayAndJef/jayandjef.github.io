@@ -3,76 +3,49 @@ layout: default
 title: Home
 ---
 
-<div class="message" style="font-size: 0.9em">
-  Welcome to my site! This is under development and will mainly be posts about me and my thoughts, especially programming.
-  <br />
-  See <a href="/portfolio">my portfolio</a>, <a href="/about">my about page</a>, and check out the <a href="/featured">featured posts</a>. Thanks!
-  <br />
-  You can also <b>follow</b> my posts by clicking <a href="https://follow.it/jayden-qi-s-blog?leanpub">here</a>
-</div>
-
-<div class="message" style="font-size: 0.9em">
-  <b>New paper:</b>
-  <a href="/papers/deeptracer-diffusion-bibm2026.pdf">DeepTracer Diffusion: A Unified 3D Diffusion Transformer for Atomic Model Building from Cryo-EM Maps</a>
-  (PDF, accepted version) — Computational Structural Bioinformatics Workshop, IEEE BIBM 2026.
-</div>
-
-<div>
-  Planned Posts:
-  <ul>
-  {% for post in site.data.planned_posts %}
-  <li>
-    <b>{{ post.title }}</b>: 
-    {{ post.description }}
-    {% if post.note != null and post.note != "" %}
-    <br><i>Note: {{ post.note }}</i>
-    {% if post.issue_link != null and post.issue_link != "" %}
-    (<a href="{{ post.issue_link }}">Issue</a>)
-    {% endif %}
-    {% endif %}
-  </li>
-  {% endfor %}
-  </ul>
-</div>
-
-<br \>
-
-<div class="posts">
-  {% for post in paginator.posts %}
-  <hr \>
-  <div class="post">
-    <h1 class="post-title">
-      <a href="{{ post.url | absolute_url }}">
-        {{ post.title }}
-      </a>
-    </h1>
-
-    <span class="post-date">{{ post.date | date_to_string }}</span>
-
-    {{ post.content | truncatewords: 30 }}
+<section class="home-intro">
+  <img class="home-photo" src="{{ '/assets/profile.png' | absolute_url }}" alt="A blue and silver yo-yo resting on an open book" width="460" height="460">
+  <div>
+    <h1 class="page-title">Hi, I'm Jayden.</h1>
+    <p>
+      I'm a programmer working mainly in Python and Rust. I'm writing a hobby kernel called
+      <a href="https://github.com/Makonede/locos">locos</a>, and I also work on machine learning for
+      structural biology, most recently a diffusion model that builds atomic protein models from
+      cryo-EM maps.
+    </p>
+    <p class="home-links">
+      <a href="https://github.com/JayAndJef/">GitHub</a>
+      <a href="https://www.linkedin.com/in/jayden-qi-4871982a1/">LinkedIn</a>
+      <a href="{{ '/atom.xml' | absolute_url }}">RSS</a>
+      <span>Discord: <code>{{ site.author.discord }}</code></span>
+    </p>
   </div>
-  {% endfor %}
-</div>
+</section>
 
-<div class="pagination">
-  {% if paginator.next_page %}
-    <a class="pagination-item older" href="{{ paginator.next_page_path | absolute_url }}">Older</a>
-  {% else %}
-    <span class="pagination-item older">Older</span>
-  {% endif %}
-  {% if paginator.previous_page %}
-    {% if paginator.page == 2 %}
-      <a class="pagination-item newer" href="{{ '/' | absolute_url }}">Newer</a>
-    {% else %}
-      <a class="pagination-item newer" href="{{ paginator.previous_page_path | absolute_url }}">Newer</a>
-    {% endif %}
-  {% else %}
-    <span class="pagination-item newer">Newer</span>
-  {% endif %}
-</div>
+<section class="home-section">
+  <h2>Recent posts</h2>
+  <ul class="home-list">
+    {% for post in site.posts limit:3 %}
+    <li>
+      <h3><a href="{{ post.url | absolute_url }}">{{ post.title }}</a></h3>
+      <span class="home-meta">{{ post.date | date_to_string }}</span>
+      <p>{{ post.excerpt | split: '</p>' | first | strip_html | truncatewords: 30 }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ '/blog/' | absolute_url }}">All posts</a></p>
+</section>
 
-<hr class="contact-divider" style="margin: 2rem 0;">
-<div class="contact-section">
-  <h3>Get in Touch</h3>
-  <p>Have questions or want to discuss something? Feel free to reach out on Discord: <code>{{ site.author.discord }}</code></p>
-</div>
+{% if site.data.papers_and_talks.size > 0 %}
+<section class="home-section">
+  <h2>Papers and talks</h2>
+  <ul class="home-list">
+    {% for item in site.data.papers_and_talks %}
+    <li>
+      <a href="{{ item.url }}">{{ item.title }}</a>
+      <span class="home-meta">{{ item.venue }}{% if item.note %} ({{ item.note }}){% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

@@ -1,10 +1,11 @@
 # Setup
-title:               Jayden Qi's Blog
+title:               Jayden Qi
 tagline:             ''
 description:         'A blog about my musings, projects, and code'
 baseurl:             ''
 url:                 'https://jayandjef.github.io'
 paginate:            3
+paginate_path:       '/blog/page:num'
 permalink:           pretty
 
 # About/contact

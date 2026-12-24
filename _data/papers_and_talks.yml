@@ -1,0 +1,10 @@
+# Shown on the home page, in this order. `note` is optional.
+- title: "DeepTracer Diffusion: A Unified 3D Diffusion Transformer for Atomic Model Building from Cryo-EM Maps"
+  url: /papers/deeptracer-diffusion-bibm2026.pdf
+  venue: Computational Structural Bioinformatics Workshop, IEEE BIBM 2026
+  note: PDF, accepted version
+
+- title: Talk for the Seattle Rust User Group
+  url: https://www.youtube.com/watch?v=JP4-JJefY_A
+  venue: "2025"
+  note: video, rerecorded for the official Rust YouTube channel

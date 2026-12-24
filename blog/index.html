@@ -1,0 +1,66 @@
+---
+layout: default
+title: Blog
+---
+
+<h1 class="page-title">Blog</h1>
+
+<p>
+  Posts about my projects and thoughts, especially programming. New here? Start with the
+  <a href="{{ '/featured' | absolute_url }}">featured posts</a>, or
+  <a href="https://follow.it/jayden-qi-s-blog?leanpub">follow the blog</a> to hear about new ones.
+</p>
+
+{% if paginator.page == 1 and site.data.planned_posts.size > 0 %}
+<div class="message planned-posts">
+  Planned posts:
+  <ul>
+  {% for post in site.data.planned_posts %}
+  <li>
+    <b>{{ post.title }}</b>:
+    {{ post.description }}
+    {% if post.note != null and post.note != "" %}
+    <br><i>Note: {{ post.note }}</i>
+    {% if post.issue_link != null and post.issue_link != "" %}
+    (<a href="{{ post.issue_link }}">Issue</a>)
+    {% endif %}
+    {% endif %}
+  </li>
+  {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<div class="posts">
+  {% for post in paginator.posts %}
+  <hr>
+  <div class="post">
+    <h1 class="post-title">
+      <a href="{{ post.url | absolute_url }}">
+        {{ post.title }}
+      </a>
+    </h1>
+
+    <span class="post-date">{{ post.date | date_to_string }}</span>
+
+    {{ post.content | truncatewords: 30 }}
+  </div>
+  {% endfor %}
+</div>
+
+<div class="pagination">
+  {% if paginator.next_page %}
+    <a class="pagination-item older" href="{{ paginator.next_page_path | absolute_url }}">Older</a>
+  {% else %}
+    <span class="pagination-item older">Older</span>
+  {% endif %}
+  {% if paginator.previous_page %}
+    {% if paginator.page == 2 %}
+      <a class="pagination-item newer" href="{{ '/blog/' | absolute_url }}">Newer</a>
+    {% else %}
+      <a class="pagination-item newer" href="{{ paginator.previous_page_path | absolute_url }}">Newer</a>
+    {% endif %}
+  {% else %}
+    <span class="pagination-item newer">Newer</span>
+  {% endif %}
+</div>

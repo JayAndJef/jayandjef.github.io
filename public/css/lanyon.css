@@ -564,31 +564,31 @@ a.pagination-item:hover {
  * Short intro next to a photo, followed by previews of posts, papers and talks.
  */
 
+.home a {
+  text-decoration: none;
+}
+.home a:hover,
+.home a:focus {
+  text-decoration: underline;
+}
 .home-intro {
   margin-bottom: 2.5rem;
 }
 .home-photo {
-  width: 7rem;
-  height: 7rem;
-  border-radius: 50%;
+  width: 10rem;
+  height: auto;
 }
 @media (min-width: 38em) {
   .home-intro {
     display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
+    align-items: center;
+    gap: 2rem;
   }
   .home-photo {
     flex: none;
-    width: 8rem;
-    height: 8rem;
+    width: 33%;
+    margin-bottom: 0;
   }
-}
-.home-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem 1rem;
-  font-size: .9em;
 }
 
 .home-section {
@@ -596,8 +596,6 @@ a.pagination-item:hover {
 }
 .home-section h2 {
   margin-bottom: 1rem;
-  padding-bottom: .25rem;
-  border-bottom: 1px solid #eee;
 }
 .home-list {
   padding-left: 0;

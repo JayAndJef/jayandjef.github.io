@@ -3,8 +3,8 @@ layout: default
 title: Home
 ---
 
+<div class="home">
 <section class="home-intro">
-  <img class="home-photo" src="{{ '/assets/profile.png' | absolute_url }}" alt="A blue and silver yo-yo resting on an open book" width="460" height="460">
   <div>
     <h1 class="page-title">Hi, I'm Jayden.</h1>
     <p>
@@ -14,12 +14,13 @@ title: Home
       cryo-EM maps.
     </p>
     <p class="home-links">
-      <a href="https://github.com/JayAndJef/">GitHub</a>
-      <a href="https://www.linkedin.com/in/jayden-qi-4871982a1/">LinkedIn</a>
-      <a href="{{ '/atom.xml' | absolute_url }}">RSS</a>
-      <span>Discord: <code>{{ site.author.discord }}</code></span>
+      <a href="https://github.com/JayAndJef/">GitHub</a> /
+      <a href="https://www.linkedin.com/in/jayden-qi-4871982a1/">LinkedIn</a> /
+      <a href="{{ '/atom.xml' | absolute_url }}">RSS</a> /
+      Discord: {{ site.author.discord }}
     </p>
   </div>
+  <img class="home-photo" src="{{ '/assets/profile.png' | absolute_url }}" alt="A blue and silver yo-yo resting on an open book" width="460" height="460">
 </section>
 
 <section class="home-section">
@@ -49,3 +50,4 @@ title: Home
   </ul>
 </section>
 {% endif %}
+</div>
